@@ -116,7 +116,7 @@ class _PitchKitListenerState extends State<PitchKitListener>
       if (!mounted) return;
       if (result == MicStatus.granted) {
         _onGranted();
-      } else if (mounted) {
+      } else {
         // Denied → explain why, and route to Settings if it's permanent.
         _showPermissionDialog(
             permanentlyDenied: result == MicStatus.permanentlyDenied);
