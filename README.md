@@ -22,7 +22,7 @@ A modern and easy-to-use Flutter package for real-time chord and note detection 
 | Android — target SDK | 37       |
 | iOS — min deployment | 15.0     |
 
-Tested on Flutter 3.50.3 / Dart 3.14.0.
+Tested on Flutter 3.50.3 / Dart 3.14.3.
 
 Add the package to your `pubspec.yaml`:
 
