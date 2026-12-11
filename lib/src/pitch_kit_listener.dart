@@ -98,10 +98,12 @@ class _PitchKitListenerState extends State<PitchKitListener>
   /// Checks current status and, if needed, fires the system permission prompt.
   Future<void> _checkAndRequest() async {
     final status = await MicPermission.status();
+    if (!mounted) return;
     if (status == MicStatus.granted) {
       _onGranted();
     } else {
       final result = await MicPermission.request();
+      if (!mounted) return;
       if (result == MicStatus.granted) {
         _onGranted();
       } else if (mounted) {
