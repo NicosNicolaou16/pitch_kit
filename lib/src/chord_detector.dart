@@ -202,7 +202,13 @@ class ChordDetector {
       }
     }
 
-    if (bestScore < minScore) return null; // reject weak matches
+    if (bestScore < minScore) {
+      // Weak match: drop the old chord so its stale score can't block the
+      // next chord from switching in.
+      _currentChord = null;
+      _currentScore = 0.0;
+      return null;
+    }
     final candidateName = best?.name;
     if (candidateName == null) return null;
 
