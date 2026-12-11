@@ -79,7 +79,7 @@ class AudioCapture {
     }
 
     if (!_running) {          // stop() was called while starting
-      await _recorder.stop();
+      try { await _recorder.stop(); } catch (_) {}
       return;
     }
 
