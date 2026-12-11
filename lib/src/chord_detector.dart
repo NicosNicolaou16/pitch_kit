@@ -38,7 +38,8 @@ class ChordDetector {
 
   // Temporal-averaging state: rolling buffer of recent chroma vectors.
   final Queue<List<double>> _chromaHistory = Queue<List<double>>();
-  static const int _chromaWindow = 3;
+  // 5 overlapping frames ≈ 560ms, the same span 3 frames covered before.
+  static const int _chromaWindow = 5;
 
   /// Builds every recognizable chord by transposing each interval pattern to
   /// all 12 roots. Chord templates are pitch-class based, so they're already
