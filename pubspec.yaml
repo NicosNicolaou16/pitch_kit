@@ -19,7 +19,7 @@ dependencies:
   flutter:
     sdk: flutter
   plugin_platform_interface: ^2.1.8
-  record: ^7.1.2
+  record: ^7.2.0
   permission_handler: ^13.1.1
 
 dev_dependencies:
