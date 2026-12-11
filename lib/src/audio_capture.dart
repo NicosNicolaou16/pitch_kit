@@ -78,6 +78,11 @@ class AudioCapture {
       rethrow;
     }
 
+    if (!_running) {          // stop() was called while starting
+      await _recorder.stop();
+      return;
+    }
+
     _sub = stream.listen((Uint8List chunk) {
       // Interpret the byte buffer as little-endian 16-bit signed samples.
       final bytes = ByteData.sublistView(chunk);
