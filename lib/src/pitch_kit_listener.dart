@@ -129,7 +129,7 @@ class _PitchKitListenerState extends State<PitchKitListener>
     final status = await MicPermission.status();
     if (!mounted) return;
     if (status == MicStatus.granted && !_granted) {
-      if (_dialogShowing && mounted) Navigator.of(context).pop();
+      if (_dialogShowing) Navigator.of(context, rootNavigator: true).pop();
       _onGranted();
     }
   }
