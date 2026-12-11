@@ -95,6 +95,16 @@ class _PitchKitListenerState extends State<PitchKitListener>
     }
   }
 
+  @override
+  void didUpdateWidget(covariant PitchKitListener oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.profile != widget.profile && _granted) {
+      _stopEngine().then((_) {
+        if (mounted) _startEngine();
+      });
+    }
+  }
+
   /// Checks current status and, if needed, fires the system permission prompt.
   Future<void> _checkAndRequest() async {
     final status = await MicPermission.status();
