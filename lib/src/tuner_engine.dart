@@ -100,6 +100,9 @@ class TunerEngine {
 
         EngineResult result;
         if (strongPitches <= 1) {
+          // A single note interrupts any chord: clear its score and chroma
+          // history so the next chord starts fresh.
+          _chordDetector.reset();
           // Monophonic → YIN for precise pitch + cents. Bounded by the profile's
           // minFreq so the O(n²) search stays cheap. Uses the profile's
           // flat/sharp preference for the note name.
