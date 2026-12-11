@@ -178,7 +178,9 @@ class TunerEngine {
       if (majority == null || e.value > majority.value) majority = e;
     }
     // Only commit once the leader has enough agreement.
-    if (majority != null && majority.value >= _requiredAgreement) {
+    if (majority != null &&
+        majority.value >= _requiredAgreement &&
+        majority.key == key) {
       _lastStable = r;
     }
     return _lastStable;
