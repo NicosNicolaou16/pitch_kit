@@ -117,6 +117,7 @@ class _PitchKitListenerState extends State<PitchKitListener>
   /// Called on resume; picks up a permission granted from the Settings screen.
   Future<void> _refreshPermission() async {
     final status = await MicPermission.status();
+    if (!mounted) return;
     if (status == MicStatus.granted && !_granted) {
       if (_dialogShowing && mounted) Navigator.of(context).pop();
       _onGranted();
