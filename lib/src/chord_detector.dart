@@ -148,7 +148,9 @@ class ChordDetector {
       if (freq > profile.bassCeiling) break; // profile bass ceiling
       if (mags[bin] > maxMag * 0.3) {
         var p = bin;
-        while (p + 1 < mags.length && mags[p + 1] > mags[p]) p++;
+        while (p + 1 < mags.length && mags[p + 1] > mags[p]) {
+          p++;
+        }
         final f = (p + FFT.interpolatePeak(mags, p)) * sampleRate / n;
         final midi = 69 + 12 * (math.log(f / 440.0) / math.log(2.0));
         return ((midi.round() % 12) + 12) % 12;
