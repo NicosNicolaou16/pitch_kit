@@ -48,7 +48,11 @@ class TunerEngine {
     this.profile = InstrumentProfile.guitar,
     this.sampleRate = 44100,
     this.frameSize = 8192,
-  })  : _capture = AudioCapture(sampleRate: sampleRate, frameSize: frameSize),
+  })  : _capture = AudioCapture(
+          sampleRate: sampleRate,
+          frameSize: frameSize,
+          hopSize: frameSize ~/ 2,
+        ),
         _yin = YinPitchDetector(sampleRate),
         // Pass the profile down so the detector uses this instrument's bounds.
         _chordDetector = ChordDetector(sampleRate, profile),
