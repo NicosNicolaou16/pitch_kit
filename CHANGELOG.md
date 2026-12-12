@@ -1,4 +1,4 @@
-## 0.0.4
+## 0.0.4 
 
 * 🐛 Chord bass note detected at the spectral peak (was 1–2 semitones flat).
 * 🐛 Note/chord display no longer flickers on one-frame outliers.
