@@ -22,20 +22,7 @@ A modern and easy-to-use Flutter package for real-time chord and note detection 
 | Android — target SDK | 37       |
 | iOS — min deployment | 15.0     |
 
-Tested on Flutter 3.47.9 / Dart 3.13.7.
-
-Add the package to your `pubspec.yaml`:
-
-```yaml
-dependencies:
-  pitch_kit: ^0.0.2
-```
-
-Or install it from the command line:
-
-```bash
-flutter pub add pitch_kit
-```
+Tested on Flutter 3.50.3 / Dart 3.14.3.
 
 This package depends on [`record`](https://pub.dev/packages/record) for microphone capture (and the iOS permission check) and [`permission_handler`](https://pub.dev/packages/permission_handler) for the Android permission flow and opening Settings. Both are pulled in automatically.
 

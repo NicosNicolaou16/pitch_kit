@@ -95,16 +95,28 @@ class _PitchKitListenerState extends State<PitchKitListener>
     }
   }
 
+  @override
+  void didUpdateWidget(covariant PitchKitListener oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.profile != widget.profile && _granted) {
+      _stopEngine().then((_) {
+        if (mounted) _startEngine();
+      });
+    }
+  }
+
   /// Checks current status and, if needed, fires the system permission prompt.
   Future<void> _checkAndRequest() async {
     final status = await MicPermission.status();
+    if (!mounted) return;
     if (status == MicStatus.granted) {
       _onGranted();
     } else {
       final result = await MicPermission.request();
+      if (!mounted) return;
       if (result == MicStatus.granted) {
         _onGranted();
-      } else if (mounted) {
+      } else {
         // Denied → explain why, and route to Settings if it's permanent.
         _showPermissionDialog(
             permanentlyDenied: result == MicStatus.permanentlyDenied);
@@ -115,8 +127,9 @@ class _PitchKitListenerState extends State<PitchKitListener>
   /// Called on resume; picks up a permission granted from the Settings screen.
   Future<void> _refreshPermission() async {
     final status = await MicPermission.status();
+    if (!mounted) return;
     if (status == MicStatus.granted && !_granted) {
-      if (_dialogShowing && mounted) Navigator.of(context).pop();
+      if (_dialogShowing) Navigator.of(context, rootNavigator: true).pop();
       _onGranted();
     }
   }

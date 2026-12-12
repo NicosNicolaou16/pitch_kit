@@ -1,3 +1,15 @@
+## 0.0.4
+
+* 🐛 Chord bass note detected at the spectral peak (was 1–2 semitones flat).
+* 🐛 Note/chord display no longer flickers on one-frame outliers.
+* 🐛 Chords switch correctly after a note or a fading strum.
+* 🐛 Microphone is always released if the tuner stops while starting.
+* 🐛 No more `setState` after dispose during the permission flow.
+* 🐛 Changing `profile` on `PitchKitListener` now takes effect.
+* 🐛 Permission dialog closes correctly inside nested navigators.
+* ⚡ Faster response: results update every ~93ms (50% frame overlap).
+* ⬆️ Updated `record` to `^7.2.0` and `permission_handler` to `^13.1.1`.
+
 ## 0.0.3
 
 * ✏️ Renamed `GuitarTunerListener` to `PitchKitListener`, since it works for any instrument profile. The old name still works but is deprecated and will be removed in a future version.

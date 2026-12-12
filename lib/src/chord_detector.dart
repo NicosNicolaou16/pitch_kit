@@ -38,7 +38,8 @@ class ChordDetector {
 
   // Temporal-averaging state: rolling buffer of recent chroma vectors.
   final Queue<List<double>> _chromaHistory = Queue<List<double>>();
-  static const int _chromaWindow = 3;
+  // 5 overlapping frames ≈ 560ms, the same span 3 frames covered before.
+  static const int _chromaWindow = 5;
 
   /// Builds every recognizable chord by transposing each interval pattern to
   /// all 12 roots. Chord templates are pitch-class based, so they're already
@@ -147,8 +148,12 @@ class ChordDetector {
       if (freq < profile.minFreq) continue; // profile floor
       if (freq > profile.bassCeiling) break; // profile bass ceiling
       if (mags[bin] > maxMag * 0.3) {
-        // first prominent low bin
-        final midi = 69 + 12 * (math.log(freq / 440.0) / math.log(2.0));
+        var p = bin;
+        while (p + 1 < mags.length && mags[p + 1] > mags[p]) {
+          p++;
+        }
+        final f = (p + FFT.interpolatePeak(mags, p)) * sampleRate / n;
+        final midi = 69 + 12 * (math.log(f / 440.0) / math.log(2.0));
         return ((midi.round() % 12) + 12) % 12;
       }
     }
@@ -198,7 +203,13 @@ class ChordDetector {
       }
     }
 
-    if (bestScore < minScore) return null; // reject weak matches
+    if (bestScore < minScore) {
+      // Weak match: drop the old chord so its stale score can't block the
+      // next chord from switching in.
+      _currentChord = null;
+      _currentScore = 0.0;
+      return null;
+    }
     final candidateName = best?.name;
     if (candidateName == null) return null;
 

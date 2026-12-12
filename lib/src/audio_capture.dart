@@ -21,7 +21,16 @@ class AudioCapture {
   /// Kotlin version used.
   final int frameSize;
 
-  AudioCapture({this.sampleRate = 44100, this.frameSize = 8192});
+  /// Samples to advance between frames. 4096 = half a frame (50% overlap),
+  /// so a new result arrives every ~93ms instead of ~186ms while each frame
+  /// stays 8192 long for low-note resolution.
+  final int hopSize;
+
+  AudioCapture({
+    this.sampleRate = 44100,
+    this.frameSize = 8192,
+    this.hopSize = 4096,
+  }) : assert(hopSize > 0 && hopSize <= frameSize);
 
   final AudioRecorder _recorder = AudioRecorder();
   StreamSubscription<Uint8List>? _sub;
@@ -78,6 +87,11 @@ class AudioCapture {
       rethrow;
     }
 
+    if (!_running) {          // stop() was called while starting
+      try { await _recorder.stop(); } catch (_) {}
+      return;
+    }
+
     _sub = stream.listen((Uint8List chunk) {
       // Interpret the byte buffer as little-endian 16-bit signed samples.
       final bytes = ByteData.sublistView(chunk);
@@ -89,10 +103,11 @@ class AudioCapture {
         _ring.add(s / 32768.0);
       }
 
-      // Emit as many complete frames as the ring now holds.
+      // Emit as many complete frames as the ring now holds. Advance by
+      // hopSize only, so consecutive frames overlap.
       while (_ring.length >= frameSize) {
         final frame = _ring.sublist(0, frameSize);
-        _ring.removeRange(0, frameSize);
+        _ring.removeRange(0, hopSize);
         onFrame(frame);
       }
     }, onError: onError);

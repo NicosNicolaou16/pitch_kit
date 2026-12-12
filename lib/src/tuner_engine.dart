@@ -48,7 +48,11 @@ class TunerEngine {
     this.profile = InstrumentProfile.guitar,
     this.sampleRate = 44100,
     this.frameSize = 8192,
-  })  : _capture = AudioCapture(sampleRate: sampleRate, frameSize: frameSize),
+  })  : _capture = AudioCapture(
+          sampleRate: sampleRate,
+          frameSize: frameSize,
+          hopSize: frameSize ~/ 2,
+        ),
         _yin = YinPitchDetector(sampleRate),
         // Pass the profile down so the detector uses this instrument's bounds.
         _chordDetector = ChordDetector(sampleRate, profile),
@@ -100,6 +104,9 @@ class TunerEngine {
 
         EngineResult result;
         if (strongPitches <= 1) {
+          // A single note interrupts any chord: clear its score and chroma
+          // history so the next chord starts fresh.
+          _chordDetector.reset();
           // Monophonic → YIN for precise pitch + cents. Bounded by the profile's
           // minFreq so the O(n²) search stays cheap. Uses the profile's
           // flat/sharp preference for the note name.
@@ -178,7 +185,9 @@ class TunerEngine {
       if (majority == null || e.value > majority.value) majority = e;
     }
     // Only commit once the leader has enough agreement.
-    if (majority != null && majority.value >= _requiredAgreement) {
+    if (majority != null &&
+        majority.value >= _requiredAgreement &&
+        majority.key == key) {
       _lastStable = r;
     }
     return _lastStable;
